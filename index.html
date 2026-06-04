@@ -2,370 +2,295 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Maktab — Buyruq yuborish</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Spline+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Maktab — Shartnoma yuborish</title>
 <style>
   :root{
-    --ink:#12342a;          /* deep forest ink */
-    --ink-soft:#2c4f43;
-    --paper:#f4efe3;        /* warm paper */
-    --paper-deep:#ebe3d2;
-    --card:#fbf8f0;
-    --brass:#b3873e;        /* brass accent */
-    --brass-deep:#946d2c;
-    --line:#d8cdb6;
-    --muted:#7b7363;
-    --danger:#a6402f;
-    --ok:#2f7d57;
-    --shadow:rgba(28,44,36,.16);
+    --bg:#f5f5f7;
+    --card:#ffffff;
+    --fill:#f0f0f2;
+    --fill-press:#e8e8ed;
+    --text:#1d1d1f;
+    --text2:#6e6e73;
+    --text3:#86868b;
+    --line:#e3e3e6;
+    --blue:#0071e3;
+    --blue-hi:#0077ed;
+    --blue-press:#006adf;
+    --green:#34c759;
+    --red:#ff3b30;
+    --ring:rgba(0,113,227,.16);
   }
 
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
-  html,body{min-height:100%;}
-  @media (prefers-reduced-motion: reduce){
-    .sheet,.field{opacity:1 !important;transform:none !important;animation:none !important;}
-  }
+  html{-webkit-text-size-adjust:100%;}
   body{
-    font-family:'Spline Sans',system-ui,sans-serif;
-    color:var(--ink);
-    background:var(--paper);
-    background-image:
-      radial-gradient(1200px 600px at 50% -10%, rgba(179,135,62,.12), transparent 60%),
-      radial-gradient(900px 500px at 100% 110%, rgba(18,52,42,.10), transparent 55%);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--text);
+    background:var(--bg);
     min-height:100vh;
     display:flex;
     justify-content:center;
     align-items:flex-start;
-    padding:22px 16px 48px;
-    position:relative;
-    overflow-x:hidden;
-  }
-  /* paper grain */
-  body::after{
-    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
-    mix-blend-mode:multiply;
+    padding:max(20px,env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
   }
 
-  .sheet{
-    position:relative;z-index:1;
-    width:100%;max-width:560px;
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:20px;
-    box-shadow:0 1px 0 rgba(255,255,255,.6) inset, 0 18px 50px -18px var(--shadow);
-    overflow:hidden;
-    opacity:0;transform:translateY(14px);
-    animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards;
+  .wrap{width:100%;max-width:480px;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    text-align:center;
+    padding:14px 6px 26px;
+    opacity:0;transform:translateY(12px);
+    animation:rise .8s cubic-bezier(.16,1,.3,1) forwards;
   }
   @keyframes rise{to{opacity:1;transform:none;}}
-
-  /* ---------- Letterhead ---------- */
-  .head{
-    position:relative;
-    padding:26px 24px 22px;
-    background:
-      linear-gradient(180deg, var(--ink), var(--ink-soft));
-    color:var(--paper);
-    overflow:hidden;
-  }
-  .head::before{
-    content:"";position:absolute;inset:0;opacity:.14;
-    background-image:repeating-linear-gradient(45deg, #fff 0 1px, transparent 1px 12px);
-  }
-  .crest{
-    position:relative;z-index:1;
-    display:flex;align-items:center;gap:14px;
-  }
-  .seal{
-    flex:none;width:52px;height:52px;border-radius:50%;
+  .appicon{
+    width:74px;height:74px;margin:0 auto 18px;
+    border-radius:23px; /* squircle-ish */
+    background:linear-gradient(160deg,#3a9bff 0%,#0071e3 48%,#0052cc 100%);
     display:grid;place-items:center;
-    border:2px solid var(--brass);
-    color:var(--brass);
-    background:radial-gradient(circle at 30% 25%, rgba(179,135,62,.25), transparent 70%);
-    box-shadow:0 0 0 4px rgba(179,135,62,.10);
+    box-shadow:0 10px 28px -8px rgba(0,113,227,.6), inset 0 1px 1px rgba(255,255,255,.5);
+    position:relative;
   }
-  .seal svg{width:26px;height:26px;}
-  .titles h1{
-    font-family:'Fraunces',Georgia,serif;
-    font-weight:600;font-size:1.42rem;line-height:1.05;letter-spacing:.2px;
+  .appicon::after{content:"";position:absolute;inset:0;border-radius:23px;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.08);}
+  .appicon svg{width:38px;height:38px;stroke:#fff;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+  .hero h1{
+    font-size:clamp(28px,7.5vw,34px);font-weight:700;letter-spacing:-.025em;line-height:1.05;
   }
-  .titles p{
-    margin-top:4px;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;
-    color:rgba(244,239,227,.72);font-weight:500;
-  }
-  .ribbon{
-    position:relative;z-index:1;margin-top:18px;
-    display:flex;align-items:center;gap:10px;
-    font-family:'Fraunces',serif;font-style:italic;font-size:.92rem;
-    color:var(--brass);
-  }
-  .ribbon::before,.ribbon::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--brass),transparent);opacity:.55;}
+  .hero p{margin-top:9px;font-size:17px;color:var(--text2);letter-spacing:-.01em;line-height:1.4;}
 
-  /* ---------- Form ---------- */
-  form{padding:22px 22px 26px;}
-  .field{
-    margin-bottom:16px;
-    opacity:0;transform:translateY(10px);
-    animation:fieldIn .55s cubic-bezier(.2,.7,.2,1) forwards;
+  /* ---------- Card ---------- */
+  .card{
+    background:var(--card);
+    border-radius:22px;
+    padding:8px 8px;
+    box-shadow:0 1px 1px rgba(0,0,0,.03),0 8px 30px -12px rgba(0,0,0,.12);
+    opacity:0;transform:translateY(16px);
+    animation:rise .8s cubic-bezier(.16,1,.3,1) .12s forwards;
   }
-  @keyframes fieldIn{to{opacity:1;transform:none;}}
-  .field:nth-child(1){animation-delay:.10s}
-  .field:nth-child(2){animation-delay:.16s}
-  .field:nth-child(3){animation-delay:.22s}
-  .field:nth-child(4){animation-delay:.28s}
-  .field:nth-child(5){animation-delay:.34s}
-  .field:nth-child(6){animation-delay:.40s}
-  .field:nth-child(7){animation-delay:.46s}
-  .field:nth-child(8){animation-delay:.52s}
 
-  .row{display:flex;gap:12px;}
-  .row .field{flex:1;}
+  .field{padding:14px 14px 4px;position:relative;}
+  .field + .field::before{content:"";position:absolute;top:0;left:14px;right:14px;height:1px;background:var(--line);}
 
   label{
-    display:flex;align-items:center;gap:7px;
-    font-size:.78rem;font-weight:600;letter-spacing:.02em;
-    color:var(--ink-soft);margin-bottom:7px;
+    display:block;font-size:13px;font-weight:600;letter-spacing:-.01em;
+    color:var(--text2);margin-bottom:8px;
   }
-  label .ic{color:var(--brass);font-size:.95rem;line-height:1;}
-  label .ru{color:var(--muted);font-weight:400;font-size:.72rem;}
+  label .ru{color:var(--text3);font-weight:400;}
 
-  .control{position:relative;}
-  input,select,textarea{
-    width:100%;
-    font-family:inherit;font-size:1rem;color:var(--ink);
-    background:var(--paper);
-    border:1.5px solid var(--line);
-    border-radius:12px;
-    padding:13px 14px;
-    transition:border-color .2s, box-shadow .2s, background .2s;
-    appearance:none;
+  .control{
+    display:flex;align-items:center;gap:2px;
+    background:var(--fill);
+    border:1.5px solid transparent;
+    border-radius:13px;
+    padding:0 14px;
+    transition:background .18s ease,border-color .18s ease,box-shadow .18s ease;
   }
-  textarea{min-height:92px;resize:vertical;line-height:1.5;}
-  input::placeholder,textarea::placeholder{color:#a89e89;}
-  input:focus,select:focus,textarea:focus{
-    outline:none;border-color:var(--brass);
-    background:var(--card);
-    box-shadow:0 0 0 4px rgba(179,135,62,.14);
+  .control:focus-within{
+    background:#fff;border-color:var(--blue);box-shadow:0 0 0 4px var(--ring);
   }
-  select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23946d2c' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:38px;}
+  .control input,.control textarea,.control select{
+    flex:1;width:100%;border:none;background:transparent;outline:none;
+    font-family:inherit;font-size:17px;color:var(--text);letter-spacing:-.01em;
+    padding:14px 0;
+  }
+  .control textarea{min-height:90px;resize:none;line-height:1.45;padding:13px 0;}
+  .control input::placeholder,.control textarea::placeholder{color:#aeaeb2;}
+  .control .adorn{color:var(--text2);font-size:17px;font-weight:500;white-space:nowrap;}
+  .control .adorn.pre{margin-right:2px;}
+  .control .adorn.suf{margin-left:4px;}
+  .amount-in{font-variant-numeric:tabular-nums;}
 
-  /* phone prefix */
-  .phone-wrap{display:flex;align-items:stretch;}
-  .prefix{
-    display:flex;align-items:center;gap:6px;
-    padding:0 12px;border:1.5px solid var(--line);border-right:none;
-    border-radius:12px 0 0 12px;background:var(--paper-deep);
-    font-weight:600;color:var(--ink-soft);white-space:nowrap;font-size:.98rem;
+  /* date & select native look reset */
+  input[type=date]{min-height:24px;}
+  select{
+    appearance:none;cursor:pointer;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 16 16' fill='none' stroke='%236e6e73' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right center;padding-right:22px !important;
   }
-  .phone-wrap input{border-radius:0 12px 12px 0;}
-  .phone-wrap:focus-within .prefix{border-color:var(--brass);}
 
-  /* amount suffix */
-  .amount-wrap{position:relative;}
-  .amount-wrap .suffix{
-    position:absolute;right:14px;top:50%;transform:translateY(-50%);
-    color:var(--muted);font-size:.86rem;font-weight:600;pointer-events:none;
+  /* error */
+  .field.invalid .control{border-color:var(--red);box-shadow:0 0 0 4px rgba(255,59,48,.12);background:#fff;}
+  .err{display:none;font-size:13px;color:var(--red);margin:7px 1px 2px;font-weight:500;letter-spacing:-.01em;}
+  .field.invalid .err{display:block;animation:fade .25s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(-2px)}to{opacity:1}}
+
+  /* ---------- Submit ---------- */
+  .actions{padding:18px 4px 6px;
+    opacity:0;transform:translateY(12px);
+    animation:rise .8s cubic-bezier(.16,1,.3,1) .22s forwards;
   }
-  .amount-wrap input{padding-right:54px;font-variant-numeric:tabular-nums;letter-spacing:.02em;}
-
-  .err{display:none;color:var(--danger);font-size:.74rem;margin-top:6px;font-weight:500;}
-  .field.invalid .err{display:block;}
-  .field.invalid input,.field.invalid select,.field.invalid textarea{
-    border-color:var(--danger);box-shadow:0 0 0 4px rgba(166,64,47,.10);
-  }
-  .field.invalid input,.field.invalid textarea{animation:shake .35s;}
-  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-
-  /* submit */
   .submit{
-    width:100%;margin-top:6px;
-    font-family:'Spline Sans',sans-serif;font-size:1.02rem;font-weight:600;letter-spacing:.02em;
-    color:var(--paper);
-    background:linear-gradient(180deg,var(--ink-soft),var(--ink));
-    border:none;border-radius:13px;padding:15px;cursor:pointer;
-    display:flex;align-items:center;justify-content:center;gap:10px;
-    box-shadow:0 10px 24px -10px rgba(18,52,42,.7);
-    transition:transform .12s, box-shadow .2s, filter .2s;
-    position:relative;overflow:hidden;
+    width:100%;
+    font-family:inherit;font-size:17px;font-weight:600;letter-spacing:-.01em;
+    color:#fff;background:var(--blue);
+    border:none;border-radius:14px;padding:16px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    transition:background .18s ease,transform .12s ease;
   }
-  .submit::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(179,135,62,.35),transparent);transform:translateX(-120%);}
-  .submit:hover:not(:disabled){filter:brightness(1.08);}
-  .submit:hover:not(:disabled)::after{transform:translateX(120%);transition:transform .9s;}
-  .submit:active:not(:disabled){transform:scale(.985);}
-  .submit:disabled{cursor:not-allowed;opacity:.85;}
-  .submit .spin{
+  .submit:hover:not(:disabled){background:var(--blue-hi);}
+  .submit:active:not(:disabled){background:var(--blue-press);transform:scale(.98);}
+  .submit:disabled{opacity:.55;cursor:default;}
+  .spin{
     width:18px;height:18px;border-radius:50%;
-    border:2.4px solid rgba(244,239,227,.35);border-top-color:var(--paper);
+    border:2.3px solid rgba(255,255,255,.4);border-top-color:#fff;
     animation:spin .7s linear infinite;display:none;
   }
   @keyframes spin{to{transform:rotate(360deg)}}
-  body.sending .submit .spin{display:block;}
-  body.sending .submit .lbl{opacity:.85;}
+  body.sending .spin{display:block;}
+
+  .note{
+    display:none;margin:14px 2px 0;padding:12px 14px;border-radius:13px;
+    background:rgba(255,59,48,.08);color:var(--red);
+    font-size:14px;font-weight:500;letter-spacing:-.01em;line-height:1.4;
+  }
+  .note.show{display:block;animation:fade .3s ease;}
 
   .foot{
-    text-align:center;font-size:.72rem;color:var(--muted);
-    padding:0 22px 22px;line-height:1.5;
+    text-align:center;font-size:13px;color:var(--text3);
+    margin-top:22px;line-height:1.5;letter-spacing:-.01em;
+    opacity:0;animation:rise .8s ease .32s forwards;
   }
-  .foot b{color:var(--ink-soft);font-weight:600;}
 
-  /* form-level error note */
-  .note{
-    display:none;margin:0 22px 12px;padding:11px 13px;border-radius:11px;
-    background:rgba(166,64,47,.10);border:1px solid rgba(166,64,47,.3);
-    color:var(--danger);font-size:.82rem;font-weight:500;
+  /* ---------- Success sheet ---------- */
+  .overlay{
+    position:fixed;inset:0;z-index:50;display:none;
+    align-items:flex-end;justify-content:center;
+    background:rgba(0,0,0,.32);
+    backdrop-filter:saturate(140%) blur(8px);-webkit-backdrop-filter:saturate(140%) blur(8px);
   }
-  .note.show{display:block;animation:fieldIn .4s both;}
-
-  /* ---------- Success overlay ---------- */
-  .success{
-    position:fixed;inset:0;z-index:50;
-    display:none;place-items:center;padding:24px;
-    background:radial-gradient(circle at 50% 40%, rgba(18,52,42,.55), rgba(18,52,42,.82));
-    backdrop-filter:blur(3px);
+  .overlay.show{display:flex;animation:fade .3s ease;}
+  .sheet{
+    width:100%;max-width:480px;
+    background:var(--card);
+    border-radius:26px 26px 0 0;
+    padding:30px 26px calc(28px + env(safe-area-inset-bottom));
+    text-align:center;
+    transform:translateY(100%);
+    animation:slideUp .5s cubic-bezier(.16,1,.3,1) forwards;
   }
-  .success.show{display:grid;animation:fadeBg .35s both;}
-  @keyframes fadeBg{from{opacity:0}to{opacity:1}}
-  .success .card{
-    width:100%;max-width:380px;text-align:center;
-    background:var(--card);border:1px solid var(--line);border-radius:22px;
-    padding:34px 26px 28px;
-    box-shadow:0 30px 70px -20px rgba(0,0,0,.5);
-    transform:scale(.9);opacity:0;animation:pop .5s cubic-bezier(.2,.8,.2,1) .05s forwards;
+  @keyframes slideUp{to{transform:none;}}
+  @media(min-width:520px){
+    .overlay{align-items:center;}
+    .sheet{border-radius:26px;max-width:380px;transform:scale(.94);opacity:0;animation:pop .45s cubic-bezier(.16,1,.3,1) forwards;}
+    @keyframes pop{to{transform:none;opacity:1;}}
   }
-  @keyframes pop{to{transform:none;opacity:1}}
   .check{
-    width:78px;height:78px;margin:0 auto 18px;border-radius:50%;
-    display:grid;place-items:center;
-    background:radial-gradient(circle at 35% 30%, #3a9b6c, var(--ok));
-    box-shadow:0 0 0 8px rgba(47,125,87,.14);
+    width:72px;height:72px;margin:4px auto 20px;border-radius:50%;
+    background:var(--green);display:grid;place-items:center;
+    box-shadow:0 8px 22px -6px rgba(52,199,89,.6);
   }
-  .check svg{width:40px;height:40px;stroke:#fff;stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round;}
-  .check svg path{stroke-dasharray:34;stroke-dashoffset:34;animation:draw .5s ease .35s forwards;}
-  @keyframes draw{to{stroke-dashoffset:0}}
-  .success h2{font-family:'Fraunces',serif;font-weight:600;font-size:1.5rem;margin-bottom:8px;}
-  .success p{color:var(--muted);font-size:.9rem;line-height:1.55;margin-bottom:22px;}
-  .success button{
-    font-family:inherit;font-weight:600;font-size:.96rem;color:var(--paper);
-    background:linear-gradient(180deg,var(--ink-soft),var(--ink));
-    border:none;border-radius:12px;padding:13px 26px;cursor:pointer;width:100%;
-    transition:filter .2s,transform .1s;
+  .check svg{width:38px;height:38px;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+  .check svg path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .45s ease .3s forwards;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  .sheet h2{font-size:23px;font-weight:700;letter-spacing:-.02em;margin-bottom:8px;}
+  .sheet p{font-size:16px;color:var(--text2);line-height:1.5;letter-spacing:-.01em;margin-bottom:24px;}
+  .sheet button{
+    width:100%;font-family:inherit;font-size:17px;font-weight:600;letter-spacing:-.01em;
+    color:#fff;background:var(--blue);border:none;border-radius:14px;padding:16px;cursor:pointer;
+    transition:background .18s ease,transform .12s ease;
   }
-  .success button:hover{filter:brightness(1.08);}
-  .success button:active{transform:scale(.98);}
-
-  @media (max-width:420px){
-    .row{flex-direction:column;gap:0;}
-    .titles h1{font-size:1.26rem;}
-  }
+  .sheet button:active{background:var(--blue-press);transform:scale(.98);}
 </style>
 </head>
 <body>
 
-  <main class="sheet">
-    <!-- Letterhead -->
-    <header class="head">
-      <div class="crest">
-        <div class="seal">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 10L12 5 2 10l10 5 10-5z"/>
-            <path d="M6 12v5c0 1 2.7 2.5 6 2.5s6-1.5 6-2.5v-5"/>
-          </svg>
-        </div>
-        <div class="titles">
-          <h1>Maktab Buyruqlari</h1>
-          <p>Rasmiy ma'lumotnoma</p>
-        </div>
+  <div class="wrap">
+    <div class="hero">
+      <div class="appicon">
+        <svg viewBox="0 0 24 24">
+          <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
+          <path d="M14 3v5h5"/>
+          <path d="M9 13h6M9 17h6"/>
+        </svg>
       </div>
-      <div class="ribbon">Yangi buyruq kiritish</div>
-    </header>
-
-    <!-- form-level note -->
-    <div class="note" id="note"></div>
+      <h1>Maktab Shartnomalari</h1>
+      <p>Yangi shartnoma ma'lumotlarini kiriting</p>
+    </div>
 
     <form id="frm" novalidate>
-      <div class="field">
-        <label><span class="ic">📌</span> Buyruq raqami <span class="ru">— Номер приказа</span></label>
-        <div class="control">
-          <input type="text" id="orderNo" inputmode="numeric" placeholder="Masalan: 142-A" autocomplete="off" />
+      <div class="card">
+        <div class="field">
+          <label>Shartnoma raqami <span class="ru">· Номер договора</span></label>
+          <div class="control">
+            <input type="text" id="orderNo" placeholder="Masalan: 142-A" autocomplete="off" />
+          </div>
+          <div class="err">Shartnoma raqamini kiriting</div>
         </div>
-        <div class="err">Buyruq raqamini kiriting</div>
+
+        <div class="field">
+          <label>Sana <span class="ru">· Дата</span></label>
+          <div class="control">
+            <input type="date" id="date" />
+          </div>
+          <div class="err">Sanani tanlang</div>
+        </div>
+
+        <div class="field">
+          <label>Ism Familiya</label>
+          <div class="control">
+            <input type="text" id="fullName" placeholder="Ism va familiya" autocomplete="off" />
+          </div>
+          <div class="err">Ism familiyani kiriting</div>
+        </div>
+
+        <div class="field">
+          <label>O'quvchining sinfi</label>
+          <div class="control">
+            <input type="text" id="grade" placeholder="Masalan: 9-A" autocomplete="off" />
+          </div>
+          <div class="err">Sinfni kiriting</div>
+        </div>
+
+        <div class="field">
+          <label>Telefon raqami</label>
+          <div class="control">
+            <span class="adorn pre">+998</span>
+            <input type="tel" id="phone" inputmode="numeric" placeholder="90 123 45 67" maxlength="12" autocomplete="off" />
+          </div>
+          <div class="err">To'liq telefon raqamini kiriting (9 ta raqam)</div>
+        </div>
+
+        <div class="field">
+          <label>To'lov summasi</label>
+          <div class="control">
+            <input type="text" id="amount" class="amount-in" inputmode="numeric" placeholder="0" autocomplete="off" />
+            <span class="adorn suf">so'm</span>
+          </div>
+          <div class="err">To'lov summasini kiriting</div>
+        </div>
+
+        <div class="field">
+          <label>Sababi</label>
+          <div class="control">
+            <textarea id="reason" placeholder="Shartnoma sababini yozing..."></textarea>
+          </div>
+          <div class="err">Sababni kiriting</div>
+        </div>
       </div>
 
-      <div class="field">
-        <label><span class="ic">📅</span> Sana <span class="ru">— Дата</span></label>
-        <div class="control">
-          <input type="date" id="date" />
-        </div>
-        <div class="err">Sanani tanlang</div>
+      <div class="actions">
+        <button type="submit" class="submit" id="btn">
+          <span class="spin"></span>
+          <span class="lbl">Telegramga yuborish</span>
+        </button>
+        <div class="note" id="note"></div>
       </div>
-
-      <div class="field">
-        <label><span class="ic">👤</span> Ism Familiya</label>
-        <div class="control">
-          <input type="text" id="fullName" placeholder="Ism va familiya" autocomplete="off" />
-        </div>
-        <div class="err">Ism familiyani kiriting</div>
-      </div>
-
-      <div class="field">
-        <label><span class="ic">🏫</span> O'quvchining sinfi</label>
-        <div class="control">
-          <input type="text" id="grade" placeholder="Masalan: 9-A" autocomplete="off" />
-        </div>
-        <div class="err">Sinfni kiriting</div>
-      </div>
-
-      <div class="field">
-        <label><span class="ic">📞</span> Telefon raqami</label>
-        <div class="control phone-wrap">
-          <span class="prefix">🇺🇿 +998</span>
-          <input type="tel" id="phone" inputmode="numeric" placeholder="90 123 45 67" maxlength="12" autocomplete="off" />
-        </div>
-        <div class="err">To'liq telefon raqamini kiriting (9 ta raqam)</div>
-      </div>
-
-      <div class="field">
-        <label><span class="ic">💰</span> To'lov summasi</label>
-        <div class="control amount-wrap">
-          <input type="text" id="amount" inputmode="numeric" placeholder="0" autocomplete="off" />
-          <span class="suffix">so'm</span>
-        </div>
-        <div class="err">To'lov summasini kiriting</div>
-      </div>
-
-      <div class="field">
-        <label><span class="ic">📝</span> Sababi</label>
-        <div class="control">
-          <textarea id="reason" placeholder="Buyruq sababini yozing..."></textarea>
-        </div>
-        <div class="err">Sababni kiriting</div>
-      </div>
-
-      <button type="submit" class="submit" id="btn">
-        <span class="spin"></span>
-        <span class="lbl">Telegramga yuborish</span>
-      </button>
     </form>
 
-    <p class="foot">
-      Ma'lumotlar <b>maktab Telegram guruhiga</b> xavfsiz yuboriladi.<br/>
-      Iltimos, barcha maydonlarni to'g'ri to'ldiring.
-    </p>
-  </main>
+    <p class="foot">Ma'lumotlar maktab Telegram guruhiga<br/>xavfsiz yuboriladi</p>
+  </div>
 
   <!-- Success -->
-  <div class="success" id="success">
-    <div class="card">
-      <div class="check">
-        <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
-      </div>
+  <div class="overlay" id="success">
+    <div class="sheet">
+      <div class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
       <h2>Muvaffaqiyatli yuborildi</h2>
-      <p>Buyruq ma'lumotlari Telegram guruhiga muvaffaqiyatli jo'natildi.</p>
-      <button id="again">Yangi buyruq kiritish</button>
+      <p>Shartnoma ma'lumotlari Telegram guruhiga jo'natildi.</p>
+      <button id="again">Yangi shartnoma</button>
     </div>
   </div>
 
@@ -375,142 +300,106 @@
   const CHAT_ID   = "-5272211274";
 
   const $ = (id) => document.getElementById(id);
-  const frm = $("frm");
-  const note = $("note");
+  const frm = $("frm"), note = $("note");
 
-  // Sanani bugungi kunga o'rnatish
-  (function setToday(){
-    const d = new Date();
-    const off = d.getTimezoneOffset();
-    const local = new Date(d.getTime() - off*60000);
-    $("date").value = local.toISOString().slice(0,10);
-  })();
+  // Bugungi sana
+  function todayISO(){
+    const d = new Date(); const off = d.getTimezoneOffset();
+    return new Date(d.getTime() - off*60000).toISOString().slice(0,10);
+  }
+  $("date").value = todayISO();
 
-  // ---- Telefon formatlash: 90 123 45 67 ----
+  // Telefon: 90 123 45 67
   $("phone").addEventListener("input", (e) => {
-    let v = e.target.value.replace(/\D/g, "").slice(0, 9);
-    let out = "";
-    if (v.length > 0) out += v.slice(0,2);
-    if (v.length > 2) out += " " + v.slice(2,5);
-    if (v.length > 5) out += " " + v.slice(5,7);
-    if (v.length > 7) out += " " + v.slice(7,9);
+    let v = e.target.value.replace(/\D/g,"").slice(0,9), out="";
+    if(v.length>0) out+=v.slice(0,2);
+    if(v.length>2) out+=" "+v.slice(2,5);
+    if(v.length>5) out+=" "+v.slice(5,7);
+    if(v.length>7) out+=" "+v.slice(7,9);
     e.target.value = out;
   });
 
-  // ---- Summa formatlash: 1 500 000 ----
+  // Summa: 1 500 000
   $("amount").addEventListener("input", (e) => {
-    let v = e.target.value.replace(/\D/g, "");
-    e.target.value = v.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+    let v = e.target.value.replace(/\D/g,"");
+    e.target.value = v.replace(/\B(?=(\d{3})+(?!\d))/g," ");
   });
 
-  function fieldOf(el){ return el.closest(".field"); }
-  function clearErr(el){ fieldOf(el).classList.remove("invalid"); }
-
-  // input'ga yozilganda xatoni tozalash
-  ["orderNo","date","fullName","grade","phone","amount","reason"].forEach(id => {
-    $(id).addEventListener("input", () => clearErr($(id)));
+  const fieldOf = (el) => el.closest(".field");
+  ["orderNo","date","fullName","grade","phone","amount","reason"].forEach(id=>{
+    $(id).addEventListener("input", ()=>fieldOf($(id)).classList.remove("invalid"));
   });
 
-  // ---- Sana o'qish (DD.MM.YYYY) ----
-  function fmtDate(iso){
-    if(!iso) return "";
-    const [y,m,d] = iso.split("-");
-    return `${d}.${m}.${y}`;
-  }
+  function fmtDate(iso){ if(!iso) return ""; const [y,m,d]=iso.split("-"); return `${d}.${m}.${y}`; }
 
-  // ---- Validatsiya ----
   function validate(){
-    let ok = true;
-    const checks = [
-      ["orderNo", v => v.trim().length > 0],
-      ["date",    v => v.trim().length > 0],
-      ["fullName",v => v.trim().length >= 3],
-      ["grade",   v => v.trim().length > 0],
-      ["phone",   v => v.replace(/\D/g,"").length === 9],
-      ["amount",  v => v.replace(/\D/g,"").length > 0],
-      ["reason",  v => v.trim().length > 0],
+    let ok=true, first=null;
+    const checks=[
+      ["orderNo", v=>v.trim().length>0],
+      ["date",    v=>v.trim().length>0],
+      ["fullName",v=>v.trim().length>=3],
+      ["grade",   v=>v.trim().length>0],
+      ["phone",   v=>v.replace(/\D/g,"").length===9],
+      ["amount",  v=>v.replace(/\D/g,"").length>0],
+      ["reason",  v=>v.trim().length>0],
     ];
-    let firstBad = null;
-    checks.forEach(([id, fn]) => {
-      const el = $(id);
-      if (fn(el.value)) {
-        fieldOf(el).classList.remove("invalid");
-      } else {
-        fieldOf(el).classList.add("invalid");
-        if (!firstBad) firstBad = el;
-        ok = false;
-      }
+    checks.forEach(([id,fn])=>{
+      const el=$(id);
+      if(fn(el.value)) fieldOf(el).classList.remove("invalid");
+      else { fieldOf(el).classList.add("invalid"); if(!first) first=el; ok=false; }
     });
-    if (firstBad) firstBad.focus({preventScroll:false});
+    if(first) first.focus({preventScroll:false});
     return ok;
   }
 
-  // ---- Xabar tuzish ----
   function buildMessage(){
-    const phoneDigits = $("phone").value.replace(/\D/g, "");
+    const ph = $("phone").value.replace(/\D/g,"");
     return (
-      "📋 Yangi buyruq\n" +
-      "📌 Buyruq raqami: " + $("orderNo").value.trim() + "\n" +
-      "📅 Sana: " + fmtDate($("date").value) + "\n" +
-      "👤 Ism Familiya: " + $("fullName").value.trim() + "\n" +
-      "🏫 Sinf: " + $("grade").value.trim() + "\n" +
-      "📞 Telefon: +998" + phoneDigits + "\n" +
-      "💰 To'lov summasi: " + $("amount").value.trim() + " so'm\n" +
-      "📝 Sabab: " + $("reason").value.trim()
+      "📋 Yangi shartnoma\n"+
+      "📌 Shartnoma raqami: "+$("orderNo").value.trim()+"\n"+
+      "📅 Sana: "+fmtDate($("date").value)+"\n"+
+      "👤 Ism Familiya: "+$("fullName").value.trim()+"\n"+
+      "🏫 Sinf: "+$("grade").value.trim()+"\n"+
+      "📞 Telefon: +998"+ph+"\n"+
+      "💰 To'lov summasi: "+$("amount").value.trim()+" so'm\n"+
+      "📝 Sabab: "+$("reason").value.trim()
     );
   }
 
-  function showNote(msg){
-    note.textContent = msg;
-    note.classList.add("show");
-  }
-  function hideNote(){ note.classList.remove("show"); }
+  const showNote=(m)=>{note.textContent=m;note.classList.add("show");};
+  const hideNote=()=>note.classList.remove("show");
 
-  // ---- Yuborish ----
-  frm.addEventListener("submit", async (e) => {
+  frm.addEventListener("submit", async (e)=>{
     e.preventDefault();
     hideNote();
-    if (!validate()){
-      showNote("Iltimos, belgilangan maydonlarni to'g'ri to'ldiring.");
-      return;
-    }
+    if(!validate()){ showNote("Iltimos, belgilangan maydonlarni to'g'ri to'ldiring."); return; }
 
     document.body.classList.add("sending");
     $("btn").disabled = true;
 
-    const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
-    try {
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          chat_id: CHAT_ID,
-          text: buildMessage(),
-          disable_web_page_preview: true
-        })
+    try{
+      const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({chat_id:CHAT_ID, text:buildMessage(), disable_web_page_preview:true})
       });
       const data = await res.json();
-      if (!data.ok) throw new Error(data.description || "Telegram xatosi");
+      if(!data.ok) throw new Error(data.description || "Telegram xatosi");
 
-      // muvaffaqiyat
       $("success").classList.add("show");
       frm.reset();
-      // sanani qayta o'rnatish
-      const d = new Date();
-      const off = d.getTimezoneOffset();
-      $("date").value = new Date(d.getTime()-off*60000).toISOString().slice(0,10);
-    } catch (err) {
-      showNote("Yuborishda xatolik: " + err.message + ". Internetni tekshirib qayta urinib ko'ring.");
-    } finally {
+      $("date").value = todayISO();
+    }catch(err){
+      showNote("Yuborishda xatolik: "+err.message+". Internetni tekshirib qayta urinib ko'ring.");
+    }finally{
       document.body.classList.remove("sending");
       $("btn").disabled = false;
     }
   });
 
-  // ---- Success yopish ----
-  $("again").addEventListener("click", () => {
+  $("again").addEventListener("click", ()=>{
     $("success").classList.remove("show");
-    window.scrollTo({top:0, behavior:"smooth"});
+    window.scrollTo({top:0,behavior:"smooth"});
   });
 </script>
 </body>
