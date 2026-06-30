@@ -295,9 +295,9 @@
   </div>
 
 <script>
-  // ====== Telegram sozlamalari ======
-  const BOT_TOKEN = "8598930559:AAES3F9MeIs9tT8NZXcBUXJNVt4w4GUFJrs";
-  const CHAT_ID   = "-5272211274";
+  // ====== Yuborish manzili ======
+  // Token endi bu yerda EMAS — u serverda (/api/send) env variable ichida yashirin.
+  const SEND_URL = "/api/send";
 
   const $ = (id) => document.getElementById(id);
   const frm = $("frm"), note = $("note");
@@ -352,18 +352,16 @@
     return ok;
   }
 
-  function buildMessage(){
-    const ph = $("phone").value.replace(/\D/g,"");
-    return (
-      "📋 Yangi shartnoma\n"+
-      "📌 Shartnoma raqami: "+$("orderNo").value.trim()+"\n"+
-      "📅 Sana: "+fmtDate($("date").value)+"\n"+
-      "👤 Ism Familiya: "+$("fullName").value.trim()+"\n"+
-      "🏫 Sinf: "+$("grade").value.trim()+"\n"+
-      "📞 Telefon: +998"+ph+"\n"+
-      "💰 To'lov summasi: "+$("amount").value.trim()+" so'm\n"+
-      "📝 Sabab: "+$("reason").value.trim()
-    );
+  function buildPayload(){
+    return {
+      orderNo: $("orderNo").value.trim(),
+      date:    $("date").value,
+      fullName:$("fullName").value.trim(),
+      grade:   $("grade").value.trim(),
+      phone:   $("phone").value.replace(/\D/g,""),
+      amount:  $("amount").value.replace(/\D/g,""),
+      reason:  $("reason").value.trim(),
+    };
   }
 
   const showNote=(m)=>{note.textContent=m;note.classList.add("show");};
@@ -378,13 +376,13 @@
     $("btn").disabled = true;
 
     try{
-      const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{
+      const res = await fetch(SEND_URL,{
         method:"POST",
         headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({chat_id:CHAT_ID, text:buildMessage(), disable_web_page_preview:true})
+        body:JSON.stringify(buildPayload())
       });
-      const data = await res.json();
-      if(!data.ok) throw new Error(data.description || "Telegram xatosi");
+      const data = await res.json().catch(()=>({ok:false}));
+      if(!res.ok || !data.ok) throw new Error(data.description || "Yuborib bo'lmadi");
 
       $("success").classList.add("show");
       frm.reset();
